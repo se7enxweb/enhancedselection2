@@ -16,6 +16,9 @@
     "require": {
         "se7enxweb/ezpublish-legacy-installer": "*"
     },
+    "replace": {
+        "netgen/enhancedselection2": "self.version"
+    },
     "extra": {
         "ezpublish-legacy-extension-name": "enhancedselection2"
     }
