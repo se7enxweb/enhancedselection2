@@ -92,3 +92,5 @@ Belgian Nuclear Research Centre (http://www.sckcen.be).
 The extension is tailored to fit our needs, and is shared with the community as is.
 
 YMMV!
+
+**Official status:** Officially Supported for Exponential 6.

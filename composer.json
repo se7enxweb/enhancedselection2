@@ -20,6 +20,7 @@
         "netgen/enhancedselection2": "self.version"
     },
     "extra": {
+        "exponential": { "status": "supported" },
         "exponential-extension-name": "enhancedselection2",
         "ezpublish-legacy-extension-name": "enhancedselection2"
     }
