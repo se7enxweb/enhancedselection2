@@ -8,6 +8,8 @@
 namespace Exponential\Command\Extension\Enhancedselection2
 {
 
+require_once __DIR__ . '/../../sckenhancedselectionidentifiers.php';
+
 class MigrateToDatabase extends \Exponential\Runnable\Command
 {
     public function run()
@@ -74,8 +76,8 @@ class MigrateToDatabase extends \Exponential\Runnable\Command
                     $attribute->attribute( 'version' )
                 );
 
-                $identifiers = unserialize( (string)$attribute->attribute( 'data_text' ) );
-                if ( is_array( $identifiers ) && !empty( $identifiers ) )
+                $identifiers = \SckEnhancedSelectionIdentifiers::fromString( (string)$attribute->attribute( 'data_text' ) );
+                if ( !empty( $identifiers ) )
                 {
                     foreach ( $identifiers as $identifier )
                     {

@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../../classes/sckenhancedselectionidentifiers.php';
+
 class SckEnhancedSelectionType extends eZDataType
 {
     const DATATYPE_STRING = 'sckenhancedselection';
@@ -400,7 +402,7 @@ class SckEnhancedSelectionType extends eZDataType
 
         if ( $http->hasPostVariable( $selectionName ) )
         {
-            $content = $http->postVariable( $selectionName );
+            $content = SckEnhancedSelectionIdentifiers::normalize( $http->postVariable( $selectionName ) );
         }
         else if ( $classContent['is_multiselect'] == 1 )
         {
@@ -467,10 +469,7 @@ class SckEnhancedSelectionType extends eZDataType
             $objectAttribute->attribute( 'version' )
         );
 
-        if ( !is_array( $content ) )
-        {
-            $content = array();
-        }
+        $content = SckEnhancedSelectionIdentifiers::normalize( is_array( $content ) ? $content : array() );
 
         foreach ( $content as $identifier )
         {
@@ -824,16 +823,7 @@ class SckEnhancedSelectionType extends eZDataType
      */
     public function fromString( $objectAttribute, $string )
     {
-        $content = unserialize( $string );
-        if ( $content === false )
-        {
-            if ( !empty( $string ) && is_string( $string ) )
-            {
-                $content = array( $string );
-            }
-        }
-
-        $objectAttribute->setContent( $content );
+        $objectAttribute->setContent( SckEnhancedSelectionIdentifiers::fromString( $string ) );
     }
 
     /**
@@ -845,13 +835,7 @@ class SckEnhancedSelectionType extends eZDataType
      */
     public function toString( $objectAttribute )
     {
-        $content = $objectAttribute->content();
-        if ( count( $content ) == 1 )
-        {
-            return $content[0];
-        }
-
-        return serialize( $content );
+        return SckEnhancedSelectionIdentifiers::toString( $objectAttribute->content() );
     }
 
 /**********
