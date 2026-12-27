@@ -84,5 +84,17 @@ check( 'posted single value', array( 'red' ), SckEnhancedSelectionIdentifiers::n
 check( 'posted list with an array inside is refused', array(), SckEnhancedSelectionIdentifiers::normalize( array( 'red', array( 'x' ) ) ) );
 check( 'posted null', array(), SckEnhancedSelectionIdentifiers::normalize( null ) );
 
+// Package element of an object attribute
+$dom = new DOMDocument( '1.0', 'utf-8' );
+$element = $dom->appendChild( $dom->createElement( 'attribute' ) );
+check( 'an element without identifiers says nothing about the selection', null, SckEnhancedSelectionIdentifiers::fromDOM( $element ) );
+SckEnhancedSelectionIdentifiers::toDOM( $element, array( 'red', 'a & <b>' ) );
+$copy = new DOMDocument();
+$copy->loadXML( $dom->saveXML() );
+check( 'identifiers survive the package element', array( 'red', 'a & <b>' ), SckEnhancedSelectionIdentifiers::fromDOM( $copy->documentElement ) );
+$empty = $dom->createElement( 'attribute' );
+SckEnhancedSelectionIdentifiers::toDOM( $empty, array() );
+check( 'an empty selection stays empty', array(), SckEnhancedSelectionIdentifiers::fromDOM( $empty ) );
+
 echo "\n$checks checks, $failures failed\n";
 exit( $failures === 0 ? 0 : 1 );

@@ -721,6 +721,46 @@ class SckEnhancedSelectionType extends eZDataType
     }
 
     /**
+     * Adds the selected identifiers to the package element of an object attribute.
+     *
+     * They live in the table sckenhancedselection, which the data_* elements
+     * of the kernel do not cover: without them an exported object lost its
+     * selection, and a required attribute was empty after the import.
+     *
+     * @param eZPackage $package
+     * @param eZContentObjectAttribute $objectAttribute
+     *
+     * @return DOMElement
+     */
+    public function serializeContentObjectAttribute( $package, $objectAttribute )
+    {
+        $node = parent::serializeContentObjectAttribute( $package, $objectAttribute );
+        SckEnhancedSelectionIdentifiers::toDOM( $node, $this->objectAttributeContent( $objectAttribute ) );
+
+        return $node;
+    }
+
+    /**
+     * Reads the selected identifiers of a package element. A package written
+     * before they were exported has none, and leaves the selection empty.
+     *
+     * @param eZPackage $package
+     * @param eZContentObjectAttribute $objectAttribute
+     * @param DOMElement $attributeNode
+     */
+    public function unserializeContentObjectAttribute( $package, $objectAttribute, $attributeNode )
+    {
+        parent::unserializeContentObjectAttribute( $package, $objectAttribute, $attributeNode );
+
+        $identifiers = SckEnhancedSelectionIdentifiers::fromDOM( $attributeNode );
+        if ( $identifiers !== null )
+        {
+            // Written to the table by storeObjectAttribute()
+            $objectAttribute->setContent( $identifiers );
+        }
+    }
+
+    /**
      * Adds the necessary dom structure to the attribute parameters.
      *
      * @param eZContentObjectAttribute $classAttribute

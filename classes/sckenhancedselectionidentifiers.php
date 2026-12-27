@@ -169,4 +169,51 @@ class SckEnhancedSelectionIdentifiers
 
         return $ok ? $value : null;
     }
+
+    /**
+     * Appends the identifiers to an object attribute's package element, as
+     * <identifiers><identifier>...</identifier></identifiers>.
+     *
+     * @param DOMElement $attributeNode
+     * @param mixed $identifiers
+     */
+    public static function toDOM( DOMElement $attributeNode, $identifiers )
+    {
+        $dom = $attributeNode->ownerDocument;
+        $list = $dom->createElement( 'identifiers' );
+        foreach ( self::normalize( $identifiers ) as $identifier )
+        {
+            $node = $dom->createElement( 'identifier' );
+            $node->appendChild( $dom->createTextNode( $identifier ) );
+            $list->appendChild( $node );
+        }
+        $attributeNode->appendChild( $list );
+    }
+
+    /**
+     * Reads what toDOM() wrote.
+     *
+     * @param DOMElement $attributeNode
+     *
+     * @return string[]|null null when the element carries no identifiers element
+     */
+    public static function fromDOM( DOMElement $attributeNode )
+    {
+        $list = $attributeNode->getElementsByTagName( 'identifiers' )->item( 0 );
+        if ( $list === null )
+        {
+            return null;
+        }
+
+        $identifiers = array();
+        foreach ( $list->getElementsByTagName( 'identifier' ) as $node )
+        {
+            if ( $node->textContent !== '' )
+            {
+                $identifiers[] = $node->textContent;
+            }
+        }
+
+        return $identifiers;
+    }
 }
